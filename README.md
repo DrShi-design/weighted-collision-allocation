@@ -1,10 +1,14 @@
 # Weighted collision allocation
 
-**Version 1.0.0** · [License](LICENSE) · [Expected counts](reference/table4.csv)
+**Version 1.0.1** · [License](LICENSE) · [Expected counts](reference/table4.csv)
 
 Reference implementation for *Error-based macroparticle allocation for weighted Coulomb collisions in electron beams*.
 
 Which collision cells need more macroparticles? This example holds a weighted electron beam fixed and distributes additional particles to control the initial growth rate of emittance or energy spread. In the 1,024-cell hot example, the 1% bound requires 931,968 macroparticles. A common subdivision factor requires 1,048,576. The program computes both budgets from particle states.
+
+The manuscript cites [version 1.0.0](https://github.com/DrShi-design/weighted-collision-allocation/tree/fb75b178ac53097e71fcc828d193acbc72d4d0f1). Version 1.0.1 uses the same numerical methods, six inputs, reference counts and license. The changes affect source documentation and command-line help text storage.
+
+This repository contains the study implementation, tests and synthetic examples. The optional pair test reads two verified routines from a separately supplied WarpX archive at run time. The files in the compatibility directory are small local adapters for that test. The SwissFEL measurements are reported by [Prat et al.](https://doi.org/10.1103/PhysRevAccelBeams.25.104401) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Neither the upstream source distribution nor the experimental data are included here.
 
 ## Reproduce the particle counts
 

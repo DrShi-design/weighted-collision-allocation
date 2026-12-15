@@ -1,5 +1,3 @@
-// Executes the unmodified archived WarpX pair kernel with controlled random inputs.
-// This is a serial kernel harness, not the installed full-cell WarpX runtime.
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -181,7 +179,6 @@ double kchange(V u, V du) {
     return (2 * dot(u, du) + dot(du, du)) /
            (std::sqrt(1 + dot(u, u)) + std::sqrt(1 + dot(add(u, du), add(u, du))));
 }
-// Local helpers do not change the archived library.
 std::array<double, 2> incremental_change(const State &z, const std::vector<V> &du) {
     double dm = 0, dM = 0, dC = 0, dS = 0, dmean = 0;
     for (int i = 0; i < z.n; i++) {

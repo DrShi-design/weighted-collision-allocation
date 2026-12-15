@@ -1,4 +1,3 @@
-"""Exhaustive small-budget comparison independent of the priority queue."""
 import itertools
 import math
 import unittest
@@ -51,4 +50,3 @@ class AllocationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

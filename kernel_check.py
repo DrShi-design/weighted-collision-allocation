@@ -1,4 +1,3 @@
-"""Optional serial pair test using two verified files from a local WarpX source ZIP."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import csv
@@ -22,7 +21,6 @@ EXPECTED = {
 
 
 def make_driver(archive, temp):
-    # No archive is unpacked. File contents must match the recorded upstream hashes.
     with zipfile.ZipFile(archive) as z:
         def read(which):
             names = [n for n in z.namelist() if n.endswith("/" + which) or n == which]
@@ -34,7 +32,6 @@ def make_driver(archive, temp):
             return raw
         (temp / "UpdateMomentumPerezElastic.H").write_bytes(read(PAIR))
         header = read(ROTATE).decode()
-    # Copy only the upstream rotation template into the temporary build tree.
     pos = header.index("void rotateVector")
     begin = header.rindex("    template <typename T>", 0, pos)
     end = header.index("\n    }", pos) + len("\n    }")
@@ -97,7 +94,7 @@ def run(folder, archive, jobs, batches):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Optional serial pair test using two verified files from a local WarpX source ZIP.")
     parser.add_argument("archive", type=Path)
     parser.add_argument("--jobs", type=int, default=1, choices=range(1, 33))
     parser.add_argument("--full", action="store_true", help="32 batches for each observable")
@@ -107,4 +104,3 @@ if __name__ == "__main__":
         result = run(Path(tmp), args.archive, args.jobs, 32 if args.full else 1)
     if args.report:
         args.report.write_text(json.dumps(result, indent=2) + "\n")
-

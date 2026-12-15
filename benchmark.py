@@ -1,4 +1,3 @@
-"""Compare the cached and direct energy response on identical parent ensembles."""
 import argparse
 import json
 import math
@@ -26,7 +25,6 @@ def benchmark(folder, trials, cases=("hot25", "cold30")):
                 samples[method] = data
                 if j:
                     times[method].append(elapsed)
-            # CSV parsing and numerical checks are outside the timed region.
             for a, b in zip(samples["cached"], samples["direct"]):
                 for field in ("protected_Lg", "infinite_clone_Lg",
                               "protected_energy_Lg", "infinite_clone_energy_Lg"):
@@ -46,7 +44,7 @@ def benchmark(folder, trials, cases=("hot25", "cold30")):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Compare the cached and direct energy response on identical parent ensembles.")
     parser.add_argument("--trials", type=int, default=5)
     parser.add_argument("--all", action="store_true", help="compare all 2304 cell cases")
     parser.add_argument("--report", type=Path)
@@ -57,4 +55,3 @@ if __name__ == "__main__":
         result = benchmark(Path(tmp), args.trials, CASES if args.all else ("hot25", "cold30"))
     if args.report:
         args.report.write_text(json.dumps(result, indent=2) + "\n")
-

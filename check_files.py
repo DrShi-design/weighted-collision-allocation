@@ -1,4 +1,3 @@
-"""Verify the distributed text files against the release manifest, allowing CRLF."""
 import hashlib
 from pathlib import Path
 
@@ -22,4 +21,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

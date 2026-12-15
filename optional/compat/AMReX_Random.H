@@ -11,4 +11,4 @@ inline double Random(const RandomEngine &e) {
         throw std::runtime_error("Extra random draw outside declared small-angle harness");
     return e.values[e.count++];
 }
-} // namespace amrex
+}

@@ -1,4 +1,3 @@
-"""Regenerate the six synthetic parent distributions and check the supplied fixtures."""
 import argparse
 from pathlib import Path
 import numpy as np
@@ -34,7 +33,6 @@ def cold(beta_m, w, normal, new=False):
     delta = 1e3 / (GAMMA * REST) * normal[2]
     d = delta * (2 + delta) - ux * ux - uy * uy
     if new:
-        # Preserve the draw protocol and arithmetic order of the new ensemble.
         delta = 1e3 * normal[2] / (GAMMA * REST)
         d = delta * (2 + delta) - ux**2 - uy**2
     b = BETA * (1 + delta)
@@ -43,8 +41,6 @@ def cold(beta_m, w, normal, new=False):
 
 
 def loads():
-    # The original hot cells have separate random streams. Three optics settings
-    # reuse their first 256 weight sets with common independent normal variates.
     hot = np.empty((1024, 64, 5))
     scale = np.array([3., 3., 24.])
     for i in range(len(hot)):
@@ -71,7 +67,7 @@ def loads():
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Regenerate the six synthetic parent distributions and check the supplied fixtures.")
     parser.add_argument("--output", type=Path, help="also write generated inputs to a new directory")
     args = parser.parse_args()
     if args.output:
@@ -91,4 +87,3 @@ if __name__ == "__main__":
                 f.write(f"{len(data)} 64\n")
                 f.write(" ".join(format(k, ".17g") for k in constants) + "\n")
                 np.savetxt(f, data.reshape(-1, 5), fmt="%.17g")
-

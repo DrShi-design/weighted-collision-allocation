@@ -1,5 +1,3 @@
-// Independently integrated relativistic pair diffusion and correction derivatives.
-// No upstream code is included, linked, or modified. u=p/(m c).
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -30,7 +28,6 @@ double norm(V a) { return std::sqrt(dot(a, a)); }
 V cross(V a, V b) {
     return {a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]};
 }
-// Fixed parent state. The energy observable uses the laboratory boost.
 struct Cell {
     double betaLab = 0, Senergy = 0, meanEnergy = 0;
     std::vector<double> energy;
@@ -55,7 +52,6 @@ struct Cell {
             v += 2 * w[i] * (energy[i] - meanEnergy) * dot(energyGrad[i], b[i]);
         return v;
     }
-    // Coefficient of t^2 in S(u+t*b+t^2*q), and squared first derivative.
     std::array<double, 3> energySecond(const std::vector<V> &b, const std::vector<V> &q) const {
         double v = 0, meanFirst = 0;
         for (int i = 0; i < n; i++) {
@@ -171,8 +167,6 @@ struct Cell {
         return {X * sx - cs * cs - 2 * C * cq, sx, k, m, d1(j) * d1(j)};
     }
 };
-// O(1) sparse-direction contractions; verified against the O(N) implementation.
-// Contractions shared by the two tangent directions of every pair.
 struct FastCache {
     const Cell &z;
     V Gc{}, Hcy{}, Y{};
@@ -362,7 +356,6 @@ int main(int argc, char **argv) {
             double absOff = 0, absProt = 0, maxSrate = 0;
             for (int i = 0; i < n; i++)
                 for (int j = i + 1; j < n; j++) {
-                    // Replicas at exactly equal velocities have zero pair response.
                     if (z.u[i] == z.u[j])
                         continue;
                     V beta = mul(add(z.u[i], z.u[j]), 1 / (z.gam[i] + z.gam[j]));
@@ -449,7 +442,6 @@ int main(int argc, char **argv) {
                         }
                     }
                 }
-            // Add the deterministic drift to the quadratic noise contributions.
             raw.D += z.d1(A);
             raw.S += z.s1(A);
             raw.K += z.k1(A);

@@ -1,4 +1,3 @@
-"""Initial-rate error bounds and equal-block allocation for fixed parent loads."""
 import csv
 import heapq
 import math
@@ -14,7 +13,6 @@ FIELDS = ("case", "cells", "uniform", "balanced", "weight", "response",
 
 
 def build(folder, method="cached", extra=()):
-    """Build into a private temporary directory, never into the source tree."""
     src = ROOT / ("optional" if method == "driver" else "src") / (method + ".cpp")
     binary = Path(folder) / (method + (".exe" if os.name == "nt" else ""))
     cmd = [os.environ.get("CXX", "c++"), "-O3", "-std=c++17", *extra,
@@ -36,7 +34,6 @@ def evaluate(exe, source, output):
 
 
 def rates(rows, energy=False):
-    """Return the limiting rate and signed finite-parent defect in inverse ps."""
     suffix = "energy_Lg" if energy else "Lg"
     limits = [float(c["infinite_clone_" + suffix]) * 1e-12 for c in rows]
     defect = [float(c["protected_" + suffix]) * 1e-12 - v
@@ -66,11 +63,6 @@ def bound(b, r):
 
 
 def allocate(b, tol, scores=None):
-    """Minimize total blocks for the absolute-defect bound when scores is None.
-
-    The optional positive proxy scores rank cells for the weight-only control.
-    The feasibility test always uses the physical coefficients b.
-    """
     if not b or not math.isfinite(tol) or tol <= 0:
         raise ValueError("Use a positive finite tolerance and at least one cell")
     if any(not math.isfinite(x) or x < 0 for x in b):
@@ -97,7 +89,6 @@ def allocate(b, tol, scores=None):
 
 
 def fixed_budget(scores, blocks):
-    """Assign a fixed number of blocks using the same decreasing marginal gains."""
     if not scores or not isinstance(blocks, int) or blocks < len(scores):
         raise ValueError("Provide at least one block per cell")
     if any(not math.isfinite(x) or x < 0 for x in scores):
@@ -113,7 +104,6 @@ def fixed_budget(scores, blocks):
 
 
 def certificate(b, r, tol):
-    """Check the selected/unselected gain ordering and the last infeasible budget."""
     value = bound(b, r)
     if value > tol:
         raise ValueError("Budget misses the requested tolerance")
@@ -166,4 +156,3 @@ def compare(key, rows, source, tol=0.01):
     counts = [key, cells, parents * uniform, parents * fewest, parents * sum(weighted),
               parents * sum(r), min(r), max(r), f"{100 * (1 - sum(r) / uniform):.2f}"]
     return counts, r, value, prior
-

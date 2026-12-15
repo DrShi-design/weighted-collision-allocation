@@ -1,4 +1,3 @@
-"""Independently evaluate the predicted inverse-subdivision law on 24 expanded cells."""
 from pathlib import Path
 import tempfile
 
@@ -25,7 +24,6 @@ def run(folder):
                         weight, phase_space = line.split(maxsplit=1)
                         f.write((f"{float(weight)/k:.17g} {phase_space}\n") * k)
                 expanded, _ = evaluate(exe, source, dest)
-                # Sum the finite-parent response of the expanded load directly.
                 key = "protected_energy_Lg" if case.startswith("cold") else "protected_Lg"
                 measured = float(expanded[0][key]) * 1e-12
                 target = limit[j] + defect[j] / k
@@ -40,4 +38,3 @@ def run(folder):
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as scratch:
         run(Path(scratch))
-

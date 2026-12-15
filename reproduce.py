@@ -1,4 +1,3 @@
-"""Recalculate Table 4. The expected CSV is read only after every count is computed."""
 import argparse
 import csv
 import math
@@ -33,7 +32,6 @@ def run(inputs, detail=None):
                     name.write_text("\n".join(map(str, factors)) + "\n")
             if key == "hot":
                 _, proxy = weight_proxy(source)
-                # Match the budget by selecting the largest proxy gains.
                 rw = fixed_budget(proxy, sum(r))
                 if fixed_budget(b, sum(r)) != r:
                     raise ArithmeticError("Inconsistent fixed-budget allocation")
@@ -54,9 +52,8 @@ def run(inputs, detail=None):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Recalculate Table 4. The expected CSV is read only after every count is computed.")
     parser.add_argument("--inputs", type=Path, default=ROOT / "examples")
     parser.add_argument("--detail", type=Path, help="new directory for rate and allocation files")
     args = parser.parse_args()
     run(args.inputs, args.detail)
-

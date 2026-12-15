@@ -8,4 +8,4 @@ namespace Math {
 using std::abs;
 }
 namespace literals {}
-} // namespace amrex
+}
