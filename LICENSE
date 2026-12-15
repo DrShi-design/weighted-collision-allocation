@@ -1,0 +1,61 @@
+Personal Noncommercial Research and Study License
+
+Project: https://github.com/DrShi-design/weighted-collision-allocation
+
+1. Covered materials
+
+This license applies to the original implementation and accompanying
+synthetic examples in this distribution, including its Python scripts,
+C++ source, tests, documentation and reference fixtures, to the extent
+that the licensors have the right to license them. In the clauses below
+"covered code" also includes these project materials.
+
+All third-party materials are excluded. WarpX, AMReX, Python, NumPy,
+SciPy and all other dependencies remain subject to their own licenses.
+The associated manuscript and external experimental data are excluded.
+
+2. Permission for individuals
+
+The holders of copyright in the covered code grant each individual a
+worldwide, nonexclusive, royalty-free, nontransferable license to download,
+make private copies of, run and privately modify that code solely for the
+individual's own noncommercial scientific research or personal study.
+This includes independent verification and reproduction of scientific
+results. An individual may use university computing facilities for these
+purposes.
+
+Individuals may report their own findings in scholarly articles and
+theses, including in journals published by commercial publishers. This
+permission does not authorize republication of the code. Please cite the
+software and the associated paper when reporting results obtained with it.
+
+3. Restrictions
+
+Commercial use of the covered code is prohibited. This includes internal
+commercial research and development, integration into commercial products
+or services, paid consulting and work for the benefit of a business, even
+when the individual receives no fee.
+
+This license grants no rights to organizations or to individuals acting
+on behalf of an employer, client or other organization. Redistribution,
+public posting of copies or modifications, sublicensing and offering the
+code as a service are not permitted. Direct others to the project URL.
+Retain this license and existing copyright and attribution notices in
+all private copies, including modified copies.
+
+Any other use of the covered code requires prior written permission from
+the relevant copyright holders, subject to Section 4.
+
+4. Other rights
+
+Nothing here restricts rights available under applicable law or separately
+granted under GitHub's Terms of Service, including viewing and forking on
+GitHub. This license does not restrict independent implementation of the
+underlying scientific ideas or mathematical methods. All other rights in
+the covered code are reserved.
+
+5. Disclaimer
+
+The covered code is provided "as is", without warranty of any kind. To the
+extent permitted by applicable law, the copyright holders are not liable
+for damages arising from its use.
